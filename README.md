@@ -1,29 +1,18 @@
-# Welcome to your Lovable project
+# Dishan Panchigar — Portfolio
 
-This project was built with [Lovable](https://lovable.dev).
+Personal portfolio site for **Dishan Panchigar**, an Electronics and Computer Engineering student focused on digital hardware, VLSI, ASIC design, processor architecture, and embedded systems.
 
-## Build with Lovable
+🔗 **Live site:** _add your deployed URL here once hosted_
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+---
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Tech Stack
 
-## Development
+- **[TanStack Start](https://tanstack.com/start)** — full-stack React framework (SSR)
+- **React 19** + **TypeScript**
+- **Tailwind CSS 4**
+- **shadcn/ui** components (Radix UI primitives)
+- **Vite** — build tooling
+- Originally scaffolded with [Lovable](https://lovable.dev)
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+---
