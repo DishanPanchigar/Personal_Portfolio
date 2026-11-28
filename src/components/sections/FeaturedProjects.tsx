@@ -5,14 +5,14 @@ import { projects, type Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import imgKrearv64i from "@/assets/project-krearv64i.jpg";
 import imgRoboticArm from "@/assets/project-robotic-arm.jpg";
-import imgAsicFlow from "@/assets/project-asic-flow.jpg";
-import imgEmbeddedIot from "@/assets/project-embedded-iot.jpg";
+import imgFhhsRfNetwork from "@/assets/project-fhhs-rf-network.svg";
+import imgAlu1byte from "@/assets/project-alu-1byte.svg";
 
 const projectImages: Record<string, string> = {
   krearv64i: imgKrearv64i,
   "robotic-arm": imgRoboticArm,
-  "rtl-to-gdsii": imgAsicFlow,
-  "embedded-iot": imgEmbeddedIot,
+  "fhhs-rf-network": imgFhhsRfNetwork,
+  "alu-1byte": imgAlu1byte,
 };
 
 export function FeaturedProjects() {
