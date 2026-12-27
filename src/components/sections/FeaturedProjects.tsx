@@ -3,17 +3,6 @@ import { useState } from "react";
 import { Reveal, SectionLabel } from "@/components/Reveal";
 import { projects, type Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
-import imgKrearv64i from "@/assets/project-krearv64i.jpg";
-import imgRoboticArm from "@/assets/project-robotic-arm.jpg";
-import imgFhhsRfNetwork from "@/assets/project-fhhs-rf-network.svg";
-import imgAlu1byte from "@/assets/project-alu-1byte.svg";
-
-const projectImages: Record<string, string> = {
-  krearv64i: imgKrearv64i,
-  "robotic-arm": imgRoboticArm,
-  "fhhs-rf-network": imgFhhsRfNetwork,
-  "alu-1byte": imgAlu1byte,
-};
 
 export function FeaturedProjects() {
   return (
@@ -26,7 +15,7 @@ export function FeaturedProjects() {
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Reveal delay={60}>
             <h2 className="max-w-3xl font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.02] font-semibold text-navy">
-              Four engineering case studies
+              Eight engineering case studies
             </h2>
           </Reveal>
           <Reveal delay={100}>
@@ -149,7 +138,7 @@ function ProjectPanel({ project, reversed }: { project: Project; reversed: boole
           <div className="space-y-5">
             <figure className="border border-border bg-background">
               <img
-                src={projectImages[project.slug]}
+                src={project.image}
                 alt={`${project.title} — project visual`}
                 loading="lazy"
                 width={1200}

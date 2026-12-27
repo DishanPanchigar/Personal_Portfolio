@@ -212,13 +212,13 @@ function ProjectCaseStudy() {
         <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-10 md:py-28">
           <Heading index="08" title="Figures & artefacts" />
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Reserved slots for captured diagrams, tool screenshots and layout views. Each frame
-            carries its own technical caption.
+            Captured diagrams, tool screenshots, waveforms and layout views from the project
+            repository.
           </p>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
             {project.figures.map((f) => (
               <Reveal key={f.id}>
-                <TechFigure id={f.id} caption={f.caption} kind={f.kind} />
+                <TechFigure id={f.id} caption={f.caption} kind={f.kind} src={f.src} />
               </Reveal>
             ))}
           </div>

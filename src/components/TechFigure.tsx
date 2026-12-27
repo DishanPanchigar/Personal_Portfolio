@@ -10,23 +10,38 @@ export function TechFigure({
   id,
   caption,
   kind,
+  src,
   className,
 }: {
   id: string;
   caption: string;
   kind: FigureKind;
-  className?: string;
+  src?: string | undefined;
+  className?: string | undefined;
 }) {
   return (
     <figure className={cn("group", className)}>
       <div className="die-frame relative overflow-hidden border border-border bg-card">
-        <div className="substrate absolute inset-0 opacity-50" />
-        <div className="relative aspect-16/10 w-full p-5">
-          <FigureArt kind={kind} />
-        </div>
+        {src ? (
+          <div className="relative aspect-16/10 w-full bg-background">
+            <img
+              src={src}
+              alt={caption}
+              loading="lazy"
+              className="h-full w-full object-contain"
+            />
+          </div>
+        ) : (
+          <>
+            <div className="substrate absolute inset-0 opacity-50" />
+            <div className="relative aspect-16/10 w-full p-5">
+              <FigureArt kind={kind} />
+            </div>
+          </>
+        )}
         <div className="relative flex items-center justify-between border-t border-border bg-muted/60 px-3 py-1.5">
           <span className="label-mono">{kindLabel[kind]}</span>
-          <span className="label-mono text-copper">awaiting capture</span>
+          <span className="label-mono text-copper">{src ? "repo artefact" : "awaiting capture"}</span>
         </div>
       </div>
       <figcaption className="mt-2.5 font-mono text-[0.7rem] leading-relaxed text-muted-foreground">
