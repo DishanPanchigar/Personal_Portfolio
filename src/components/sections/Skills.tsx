@@ -42,7 +42,7 @@ export function Skills() {
                       key={`${cat.code}-${tool.id}`}
                       className="group flex flex-col items-center justify-center gap-3 border border-border bg-card px-3 py-5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-copper/60 hover:bg-background"
                     >
-                      <ToolIcon id={tool.id} />
+                      <ToolIcon id={tool.id} name={tool.name} />
                       <span className="font-mono text-[0.74rem] leading-snug text-navy/90">
                         {tool.name}
                       </span>
