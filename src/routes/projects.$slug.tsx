@@ -224,9 +224,9 @@ function ProjectCaseStudy() {
           </div>
         </section>
 
-        <section className="border-t border-border bg-navy py-16 text-ivory">
+        <section className="border-t border-border bg-navy-deep py-16 text-ivory">
           <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-            <p className="font-mono text-[0.68rem] tracking-[0.16em] text-ivory/45 uppercase">
+            <p className="font-mono text-[0.68rem] tracking-[0.16em] text-ivory/50 uppercase">
               Other case studies
             </p>
             <div className="mt-8 grid gap-px bg-ivory/10 md:grid-cols-3">
@@ -235,7 +235,7 @@ function ProjectCaseStudy() {
                   key={o.slug}
                   to="/projects/$slug"
                   params={{ slug: o.slug }}
-                  className="group bg-navy p-6 transition-colors hover:bg-navy-deep"
+                  className="group bg-navy-deep p-6 transition-colors hover:bg-navy-deep/80"
                 >
                   <span className="font-mono text-[0.66rem] tracking-[0.16em] text-copper">
                     {o.index}

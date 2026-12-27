@@ -1,16 +1,29 @@
 import { Reveal, SectionLabel } from "@/components/Reveal";
 import { useReveal } from "@/lib/useReveal";
-import { cn } from "@/lib/utils";
 
-const engineeringAreas = [
-  "Processor & DSP architecture",
-  "RTL-to-GDSII physical design",
-  "Mixed-signal & analog IC",
-  "Full-custom standard cells",
-  "UVM & formal verification",
-  "DRC / LVS & timing sign-off",
-  "Embedded firmware & RF",
-  "PCB & analog hardware",
+const coursework = [
+  "Digital Logic & Computer Architecture",
+  "VLSI System Design",
+  "Analog Electronic Circuits",
+  "Microcontrollers & Embedded Systems",
+];
+
+const milestones = [
+  {
+    tag: "Parallax 2026",
+    title: "FHHS 3-Node RF Mesh Prototype",
+    detail: "Built a custom 8-channel frequency-hopping store-and-forward ESP32/nRF24L01 mesh with bit-banged SPI and XTEA/CRC32.",
+  },
+  {
+    tag: "Silicon & Custom IC",
+    title: "End-to-End SKY130 & gpdk180 Flows",
+    detail: "Completed RV64I, 22-stage FFT, 16-bit ΔΣ ADC/DAC, and 19-cell standard library through DRC/LVS & Spectre sign-off.",
+  },
+  {
+    tag: "Hardware & Robotics",
+    title: "PCB & Real-Time Control Builds",
+    detail: "Designed 2-layer KiCad PCBs (Analog PID) and Wi-Fi/TCP multi-mode robotic arm control systems.",
+  },
 ];
 
 export function EducationExperience() {
@@ -50,16 +63,30 @@ export function EducationExperience() {
 
               <div className="mt-6 grid grid-cols-2 gap-px border border-border bg-border">
                 {[
-                  ["Degree", "B.Tech ECE"],
-                  ["Status", "Pursuing"],
-                  ["Year", "2024–2028"],
-                  ["Base", "Chennai, India"],
+                  ["Degree", "B.Tech ECM"],
+                  ["Status", "Pursuing (2024–2028)"],
+                  ["Institution", "VIT Chennai"],
+                  ["Location", "Chennai, India"],
                 ].map(([k, v]) => (
                   <div key={k} className="bg-background px-4 py-3">
                     <p className="label-mono">{k}</p>
                     <p className="mt-0.5 font-mono text-xs text-navy">{v}</p>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-6">
+                <p className="label-mono mb-2.5">Relevant Coursework</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {coursework.map((c) => (
+                    <span
+                      key={c}
+                      className="border border-border bg-background px-2.5 py-1 font-mono text-[0.7rem] text-navy/85"
+                    >
+                      {c}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <span className="absolute bottom-0 -left-0 h-[18px] w-[18px] border border-border bg-background" />
@@ -73,31 +100,25 @@ export function EducationExperience() {
           </Reveal>
           <Reveal delay={60}>
             <h3 className="mt-8 font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-tight font-semibold text-navy">
-              Execution measured in verified silicon &amp; hardware
+              Milestones &amp; verified deliverables
             </h3>
           </Reveal>
           <Reveal delay={100}>
-            <p className="mt-5 text-[0.98rem] leading-[1.8] text-muted-foreground">
-              Every project in this portfolio is carried through full verification and physical
-              realization: DRC/LVS-clean GDSII tapeout flows on SKY130, post-layout Spectre
-              characterization on 180 nm CMOS, formal and UVM testbenches, and bench-validated PCBs
-              and wireless prototypes.
-            </p>
-          </Reveal>
-          <Reveal delay={140}>
-            <ul className="mt-8 grid grid-cols-2 gap-px border border-border bg-border">
-              {engineeringAreas.map((a, i) => (
-                <li
-                  key={a}
-                  className={cn(
-                    "bg-background px-4 py-3.5 font-mono text-[0.74rem] tracking-[0.06em] text-navy",
-                  )}
-                >
-                  <span className="mr-2 text-copper">{String(i + 1).padStart(2, "0")}</span>
-                  {a}
-                </li>
+            <div className="mt-6 space-y-4">
+              {milestones.map((m) => (
+                <div key={m.title} className="border border-border bg-background p-5">
+                  <p className="font-mono text-[0.66rem] tracking-[0.14em] text-copper uppercase">
+                    {m.tag}
+                  </p>
+                  <h4 className="mt-1.5 font-display text-base font-semibold text-navy">
+                    {m.title}
+                  </h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {m.detail}
+                  </p>
+                </div>
               ))}
-            </ul>
+            </div>
           </Reveal>
         </div>
       </div>

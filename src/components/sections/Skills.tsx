@@ -36,14 +36,14 @@ export function Skills() {
                   <h3 className="font-display text-xl font-semibold text-navy">{cat.title}</h3>
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7">
+                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
                   {cat.items.map((tool) => (
                     <div
                       key={`${cat.code}-${tool.name}`}
-                      className="group flex flex-col items-center justify-center gap-3 border border-border bg-card px-3 py-5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-copper/60 hover:bg-background"
+                      className="group flex flex-col items-center justify-center gap-3.5 border border-border bg-card px-4 py-6 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-copper/60 hover:bg-background"
                     >
                       <ToolIcon id={tool.id} name={tool.name} />
-                      <span className="font-mono text-[0.74rem] leading-snug text-navy/90">
+                      <span className="font-mono text-[0.78rem] font-medium leading-snug text-navy/90">
                         {tool.name}
                       </span>
                     </div>

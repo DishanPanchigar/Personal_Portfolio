@@ -4,7 +4,26 @@ import { Reveal, SectionLabel } from "@/components/Reveal";
 import { projects, type Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
+type FilterKey = "all" | "vlsi" | "ams" | "embedded";
+
+const filters: { key: FilterKey; label: string; slugs?: string[] }[] = [
+  { key: "all", label: "All Projects" },
+  { key: "vlsi", label: "Digital & VLSI", slugs: ["krearv64i", "variable-fft", "alu-1byte"] },
+  {
+    key: "ams",
+    label: "Mixed-Signal & Analog",
+    slugs: ["sky130-sd16-adc-dac", "custom-std-cell-lib", "analog-pid-controller"],
+  },
+  { key: "embedded", label: "Embedded & RF", slugs: ["robotic-arm", "fhhs-rf-network"] },
+];
+
 export function FeaturedProjects() {
+  const [filter, setFilter] = useState<FilterKey>("all");
+  const activeFilter = filters.find((f) => f.key === filter);
+  const visibleProjects = activeFilter?.slugs
+    ? projects.filter((p) => activeFilter.slugs?.includes(p.slug))
+    : projects;
+
   return (
     <section id="projects" className="relative border-t border-border py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
@@ -27,8 +46,35 @@ export function FeaturedProjects() {
           </Reveal>
         </div>
 
-        <div className="mt-14 space-y-16">
-          {projects.map((p, i) => (
+        <Reveal delay={120}>
+          <div className="mt-10 flex flex-wrap gap-2">
+            {filters.map((f) => {
+              const count = f.slugs ? f.slugs.length : projects.length;
+              const isActive = filter === f.key;
+              return (
+                <button
+                  key={f.key}
+                  type="button"
+                  onClick={() => setFilter(f.key)}
+                  className={cn(
+                    "inline-flex items-center gap-2 border px-4 py-2 font-mono text-[0.7rem] tracking-[0.12em] uppercase transition-colors",
+                    isActive
+                      ? "border-navy bg-navy text-primary-foreground"
+                      : "border-border bg-card text-navy/80 hover:border-copper hover:text-copper",
+                  )}
+                >
+                  <span>{f.label}</span>
+                  <span className={cn("text-[0.62rem]", isActive ? "text-copper" : "text-muted-foreground")}>
+                    ({count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
+
+        <div className="mt-10 space-y-16">
+          {visibleProjects.map((p, i) => (
             <ProjectPanel key={p.slug} project={p} reversed={i % 2 === 1} />
           ))}
         </div>
@@ -123,7 +169,7 @@ function ProjectPanel({ project, reversed }: { project: Project; reversed: boole
                   ↓
                 </span>
               </button>
-              {project.github && (
+              {project.github ? (
                 <a
                   href={project.github}
                   target="_blank"
@@ -132,6 +178,10 @@ function ProjectPanel({ project, reversed }: { project: Project; reversed: boole
                 >
                   GitHub ↗
                 </a>
+              ) : (
+                <span className="font-mono text-[0.66rem] tracking-[0.12em] text-muted-foreground/75 uppercase">
+                  Local Sign-Off Archive
+                </span>
               )}
             </div>
           </div>
@@ -144,7 +194,7 @@ function ProjectPanel({ project, reversed }: { project: Project; reversed: boole
                 loading="lazy"
                 width={1200}
                 height={800}
-                className="aspect-[3/2] w-full object-cover"
+                className="aspect-[3/2] w-full bg-muted/20 object-contain p-2"
               />
               <figcaption className="label-mono border-t border-border px-3 py-2">
                 {project.category}

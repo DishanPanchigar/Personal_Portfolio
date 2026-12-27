@@ -16,6 +16,11 @@ export function Hero() {
             <div className="flex flex-wrap items-center gap-3">
               <span className="h-px w-10 bg-copper/60" />
               <span className="label-mono">Chennai, India</span>
+              <span className="text-border">·</span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] tracking-[0.12em] text-sage uppercase">
+                <span className="h-1.5 w-1.5 animate-node bg-sage" />
+                Open to VLSI &amp; Hardware Internships
+              </span>
             </div>
           </Reveal>
 
@@ -70,6 +75,15 @@ export function Hero() {
               >
                 Connect on LinkedIn
               </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={300}>
+            <div className="mt-10 border-l-2 border-copper/60 pl-4">
+              <p className="label-mono">Target Roles</p>
+              <p className="mt-1 font-mono text-[0.78rem] tracking-[0.06em] text-navy/85">
+                RTL Design · Physical Design · Mixed-Signal IC · Embedded Hardware
+              </p>
             </div>
           </Reveal>
 

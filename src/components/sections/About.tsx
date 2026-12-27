@@ -2,9 +2,11 @@ import { Reveal, SectionLabel } from "@/components/Reveal";
 import { Waveform } from "@/components/ChipFloorplan";
 
 const paragraphs = [
-  "My engineering work spans the full hardware stack — from microarchitecture and transistor-level layout to physical PCBs and real-time embedded firmware. Rather than treating RTL, analog design, and physical implementation as separate silos, I build complete systems where architectural choices are validated directly against timing, area, and silicon parasitics.",
-  "On the IC side, I have taken a 64-bit RV64I RISC-V processor and a 22-stage mixed-radix FFT engine through RTL-to-GDSII on SKY130HD, designed a 16-bit 160 MHz Sigma-Delta ADC/DAC mixed-signal macro with 18 µm substrate isolation on SKY130A, and characterized a 19-cell full-custom CMOS standard cell library in Cadence Virtuoso on gpdk180 — closing each design with PyUVM/Cocotb, SymbiYosys formal checks, OpenSTA, post-layout SPICE, and clean DRC/LVS.",
-  "Beyond silicon, I carry the same systems discipline into board-level and embedded hardware: designing a continuous-time op-amp PID controller on a 2-layer KiCad PCB, engineering a 3-node frequency-hopping RF mesh from bit-banged SPI drivers, and building wireless multi-mode robotic control systems.",
+  "Digital hardware, VLSI, ASIC design, processor architecture, embedded systems, and IoT form the core of my engineering interests, with a focus on understanding and building hardware across different levels of abstraction.",
+  "My work spans processor design, RTL development, Verilog, RTL synthesis, static timing analysis, and RTL-to-GDSII implementation using open-source EDA tools. I am particularly interested in how a digital design progresses from architecture and RTL through synthesis, timing analysis, and physical implementation toward realizable hardware.",
+  "Alongside VLSI and digital IC design, I work with embedded and IoT platforms such as Arduino and ESP32, integrating sensors, communication interfaces, actuators, and custom control logic into functional real-world systems. PCB design further extends this work into hardware integration, allowing me to work across the hardware–software boundary.",
+  "This combination of semiconductor-oriented design and hands-on embedded development drives my interest in building complete hardware systems — from processor and digital logic design to connected embedded devices and physical hardware.",
+  "I am particularly interested in digital IC design, processor architecture, RTL development, ASIC implementation, embedded hardware, IoT, and hardware-centric system design, while continuing to explore practical approaches to modern hardware development.",
 ];
 
 export function About() {
@@ -19,7 +21,7 @@ export function About() {
           <div>
             <Reveal delay={60}>
               <h2 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06] font-semibold text-navy">
-                Engineering hardware from transistor to system.
+                Understanding hardware across every level of abstraction.
               </h2>
             </Reveal>
             <Reveal delay={120}>

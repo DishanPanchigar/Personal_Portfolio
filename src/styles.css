@@ -5,9 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system — "Silicon Editorial"
- * Warm ivory foundation, deep navy ink, muted copper / sage / desaturated blue
- * accents. All colors in oklch. Never hardcode colors in components.
+ * Design system — "Silicon Editorial" (Light & Dark)
+ * Light: Warm drafting-paper ivory, deep navy ink, muted copper / sage / steel.
+ * Dark: Deep silicon-darkroom slate-navy, crisp ivory ink, warm copper accents.
  */
 
 @theme inline {
@@ -59,26 +59,26 @@
 :root {
   --radius: 0.25rem;
 
-  --ivory: oklch(0.968 0.011 85);
-  --ivory-deep: oklch(0.934 0.016 84);
-  --navy: oklch(0.288 0.045 258);
-  --navy-deep: oklch(0.218 0.036 258);
-  --charcoal: oklch(0.245 0.011 250);
-  --slate: oklch(0.552 0.021 252);
-  --copper: oklch(0.578 0.108 46);
-  --sage: oklch(0.618 0.048 148);
-  --steel: oklch(0.545 0.066 246);
-  --rule: oklch(0.878 0.014 84);
-  --rule-strong: oklch(0.79 0.018 84);
+  --ivory: oklch(0.97 0.009 85);
+  --ivory-deep: oklch(0.936 0.014 84);
+  --navy: oklch(0.26 0.048 258);
+  --navy-deep: oklch(0.195 0.038 258);
+  --charcoal: oklch(0.21 0.014 252);
+  --slate: oklch(0.455 0.024 252);
+  --copper: oklch(0.565 0.118 46);
+  --sage: oklch(0.545 0.068 150);
+  --steel: oklch(0.51 0.078 246);
+  --rule: oklch(0.845 0.016 84);
+  --rule-strong: oklch(0.755 0.02 84);
 
   --background: var(--ivory);
   --foreground: var(--charcoal);
-  --card: oklch(0.985 0.008 85);
+  --card: oklch(0.992 0.005 85);
   --card-foreground: var(--charcoal);
-  --popover: oklch(0.985 0.008 85);
+  --popover: oklch(0.992 0.005 85);
   --popover-foreground: var(--charcoal);
   --primary: var(--navy);
-  --primary-foreground: oklch(0.97 0.01 85);
+  --primary-foreground: oklch(0.975 0.008 85);
   --secondary: var(--ivory-deep);
   --secondary-foreground: var(--navy);
   --muted: var(--ivory-deep);
@@ -86,6 +86,40 @@
   --accent: var(--copper);
   --accent-foreground: oklch(0.98 0.008 85);
   --destructive: oklch(0.545 0.17 27);
+  --destructive-foreground: oklch(0.98 0.008 85);
+  --border: var(--rule);
+  --input: var(--rule-strong);
+  --ring: var(--steel);
+}
+
+.dark {
+  --ivory: oklch(0.945 0.009 85);
+  --ivory-deep: oklch(0.22 0.024 256);
+  --navy: oklch(0.92 0.012 85);
+  --navy-deep: oklch(0.135 0.024 256);
+  --charcoal: oklch(0.92 0.01 85);
+  --slate: oklch(0.745 0.016 252);
+  --copper: oklch(0.68 0.125 48);
+  --sage: oklch(0.68 0.072 150);
+  --steel: oklch(0.67 0.085 246);
+  --rule: oklch(0.305 0.024 256);
+  --rule-strong: oklch(0.38 0.026 256);
+
+  --background: oklch(0.165 0.024 256);
+  --foreground: var(--charcoal);
+  --card: oklch(0.205 0.025 256);
+  --card-foreground: var(--charcoal);
+  --popover: oklch(0.205 0.025 256);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--navy);
+  --primary-foreground: oklch(0.165 0.024 256);
+  --secondary: var(--ivory-deep);
+  --secondary-foreground: var(--navy);
+  --muted: var(--ivory-deep);
+  --muted-foreground: var(--slate);
+  --accent: var(--copper);
+  --accent-foreground: oklch(0.15 0.02 256);
+  --destructive: oklch(0.62 0.18 27);
   --destructive-foreground: oklch(0.98 0.008 85);
   --border: var(--rule);
   --input: var(--rule-strong);
@@ -105,9 +139,29 @@
 
   body {
     background-color: var(--color-background);
+    background-image:
+      radial-gradient(
+        60rem 40rem at 85% -5%,
+        color-mix(in oklab, var(--copper) 8%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        52rem 36rem at 10% 45%,
+        color-mix(in oklab, var(--steel) 7%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        48rem 34rem at 90% 85%,
+        color-mix(in oklab, var(--sage) 6%, transparent),
+        transparent 70%
+      );
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv05";
+    transition:
+      background-color 280ms ease,
+      color 280ms ease;
   }
 
   h1,
@@ -119,7 +173,7 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--copper) 26%, transparent);
+    background: color-mix(in oklab, var(--copper) 28%, transparent);
   }
 }
 
@@ -127,8 +181,8 @@
 
 @utility label-mono {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--slate);
 }
@@ -140,53 +194,98 @@
     content: "";
     position: absolute;
     left: 0;
-    top: 0.5em;
+    top: 0.55em;
     width: 1rem;
-    height: 1px;
+    height: 1.5px;
     background: var(--copper);
   }
 }
 
-/* Fine substrate grid, evokes routing tracks / standard cell rows */
+/* Fine + major engineering substrate grid, evokes routing tracks & die floorplans */
 @utility substrate {
   background-image:
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--navy) 7%, transparent) 1px,
+      color-mix(in oklab, var(--navy) 9%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--navy) 5%, transparent) 1px,
+      color-mix(in oklab, var(--navy) 9%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--navy) 4.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--navy) 4.5%, transparent) 1px,
       transparent 1px
     );
-  background-size: 28px 28px;
+  background-size:
+    140px 140px,
+    140px 140px,
+    28px 28px,
+    28px 28px;
 }
 
 @utility substrate-dark {
   background-image:
     linear-gradient(
       to right,
-      color-mix(in oklab, var(--ivory) 7%, transparent) 1px,
+      color-mix(in oklab, var(--ivory) 10%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--ivory) 5%, transparent) 1px,
+      color-mix(in oklab, var(--ivory) 10%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--ivory) 4.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--ivory) 4.5%, transparent) 1px,
       transparent 1px
     );
-  background-size: 32px 32px;
+  background-size:
+    160px 160px,
+    160px 160px,
+    32px 32px,
+    32px 32px;
 }
 
 @utility die-frame {
   position: relative;
+  transition:
+    border-color 280ms ease,
+    box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    box-shadow: 0 12px 32px -14px color-mix(in oklab, var(--navy) 14%, transparent);
+  }
   &::before,
   &::after {
     content: "";
     position: absolute;
     width: 14px;
     height: 14px;
-    border: 1px solid color-mix(in oklab, var(--copper) 70%, transparent);
+    border: 1.5px solid color-mix(in oklab, var(--copper) 72%, transparent);
+    transition:
+      width 260ms ease,
+      height 260ms ease,
+      border-color 260ms ease;
+    pointer-events: none;
+  }
+  &:hover::before,
+  &:hover::after {
+    width: 18px;
+    height: 18px;
+    border-color: var(--copper);
   }
   &::before {
     top: -1px;
@@ -204,10 +303,10 @@
 
 @utility reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px) scale(0.994);
   transition:
-    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @utility revealed {
@@ -233,10 +332,12 @@
 @keyframes node-pulse {
   0%,
   100% {
-    opacity: 0.25;
+    opacity: 0.3;
+    transform: scale(0.95);
   }
   50% {
     opacity: 1;
+    transform: scale(1.1);
   }
 }
 
@@ -254,16 +355,16 @@
 @utility animate-trace {
   stroke-dasharray: 1200;
   stroke-dashoffset: 1200;
-  animation: trace-draw 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: trace-draw 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @utility animate-signal {
-  stroke-dasharray: 12 210;
-  animation: signal-run 5.5s linear infinite;
+  stroke-dasharray: 14 208;
+  animation: signal-run 4.8s linear infinite;
 }
 
 @utility animate-node {
-  animation: node-pulse 3.4s ease-in-out infinite;
+  animation: node-pulse 3s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

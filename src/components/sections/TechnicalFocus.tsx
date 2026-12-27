@@ -13,14 +13,13 @@ export function TechnicalFocus() {
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Reveal delay={60}>
             <h2 className="max-w-2xl font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.02] font-semibold text-navy">
-              Core Engineering Domains
+              Areas of Focus
             </h2>
           </Reveal>
           <Reveal delay={100}>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              Six interconnected disciplines spanning silicon, verification, and physical hardware —
-              where microarchitectural decisions meet timing closure, layout parasitics, and
-              real-world constraints.
+              The core engineering areas I study and build projects in — from RTL and open-source
+              ASIC flows to analog circuits, PCBs, and embedded hardware.
             </p>
           </Reveal>
         </div>

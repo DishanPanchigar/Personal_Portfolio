@@ -1,8 +1,20 @@
+import { useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { ChipFloorplan } from "@/components/ChipFloorplan";
 import { LINKS } from "@/data/site";
 
 export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(LINKS.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback ignored if clipboard is unavailable
+    }
+  };
   return (
     <section
       id="contact"
@@ -51,6 +63,13 @@ export function Contact() {
                     →
                   </span>
                 </a>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-2 border border-ivory/25 px-6 py-3.5 font-mono text-[0.72rem] tracking-[0.14em] text-ivory uppercase transition-colors hover:border-copper hover:text-copper"
+                >
+                  {copied ? "Email Copied ✓" : "Copy Email"}
+                </button>
                 <a
                   href={LINKS.linkedin}
                   target="_blank"
@@ -75,8 +94,8 @@ export function Contact() {
             <dl className="divide-y divide-ivory/12 border border-ivory/15">
               {[
                 ["Email", LINKS.email, `mailto:${LINKS.email}`],
-                ["LinkedIn", "dishan-panchigar-0701available", LINKS.linkedin],
-                ["GitHub", "DishanPanchigar", LINKS.github],
+                ["LinkedIn", "linkedin.com/in/dishan-panchigar", LINKS.linkedin],
+                ["GitHub", "github.com/DishanPanchigar", LINKS.github],
                 ["Location", LINKS.location, null],
               ].map(([k, v, href]) => (
                 <div key={k as string} className="flex items-baseline justify-between gap-4 px-5 py-4">
