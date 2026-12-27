@@ -18,7 +18,7 @@ export function Contact() {
         <Reveal>
           <div className="flex items-center gap-3">
             <span className="font-mono text-[0.6875rem] tracking-[0.16em] text-copper uppercase">
-              08
+              07
             </span>
             <span className="h-px w-8 bg-copper/60" />
             <span className="font-mono text-[0.6875rem] tracking-[0.16em] text-ivory/60 uppercase">
@@ -36,8 +36,8 @@ export function Contact() {
             </Reveal>
             <Reveal delay={110}>
               <p className="mt-6 max-w-2xl text-[1.02rem] leading-[1.8] text-ivory/65">
-                Interested in digital hardware, processor architecture, VLSI, ASIC implementation,
-                embedded systems, and the technologies that connect silicon to the physical world.
+                Open to internships, research collaborations, and engineering roles in digital &amp;
+                mixed-signal IC design, RTL verification, physical design, and embedded hardware.
               </p>
             </Reveal>
             <Reveal delay={160}>

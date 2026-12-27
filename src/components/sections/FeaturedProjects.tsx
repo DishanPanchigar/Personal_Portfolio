@@ -20,8 +20,9 @@ export function FeaturedProjects() {
           </Reveal>
           <Reveal delay={100}>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              Depth over count. Each project documents motivation, architecture, implementation,
-              verification methodology and results — with the full write-up on its own page.
+              Complete, verified builds spanning RTL-to-GDSII silicon, mixed-signal macros, custom
+              standard cells, analog PCBs, and embedded RF systems — each documented with
+              architecture, verification, and artefacts.
             </p>
           </Reveal>
         </div>

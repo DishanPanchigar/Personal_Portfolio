@@ -3,14 +3,14 @@ import { useReveal } from "@/lib/useReveal";
 import { cn } from "@/lib/utils";
 
 const engineeringAreas = [
-  "Processor architecture",
-  "RTL development",
-  "ASIC implementation",
-  "Physical design",
-  "Embedded systems",
-  "Robotics",
-  "IoT",
-  "PCB design",
+  "Processor & DSP architecture",
+  "RTL-to-GDSII physical design",
+  "Mixed-signal & analog IC",
+  "Full-custom standard cells",
+  "UVM & formal verification",
+  "DRC / LVS & timing sign-off",
+  "Embedded firmware & RF",
+  "PCB & analog hardware",
 ];
 
 export function EducationExperience() {
@@ -25,7 +25,7 @@ export function EducationExperience() {
       <div className="relative mx-auto grid max-w-[1400px] gap-16 px-5 md:px-10 lg:grid-cols-2">
         <div>
           <Reveal>
-            <SectionLabel index="06" title="Education" />
+            <SectionLabel index="05" title="Education" />
           </Reveal>
 
           <div ref={ref} className="mt-10">
@@ -69,19 +69,19 @@ export function EducationExperience() {
 
         <div>
           <Reveal>
-            <SectionLabel index="07" title="Engineering Experience" />
+            <SectionLabel index="06" title="Engineering Practice" />
           </Reveal>
           <Reveal delay={60}>
             <h3 className="mt-8 font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-tight font-semibold text-navy">
-              Hands-on engineering, not job titles
+              Execution measured in verified silicon &amp; hardware
             </h3>
           </Reveal>
           <Reveal delay={100}>
             <p className="mt-5 text-[0.98rem] leading-[1.8] text-muted-foreground">
-              Experience here is represented through substantial personal, academic and technical
-              projects rather than formal employment. The work is deliberately end-to-end: a
-              processor taken from architecture to GDSII, a robotic arm taken from IMU sampling to
-              physical actuation, and an open-source ASIC flow built to be reused.
+              Every project in this portfolio is carried through full verification and physical
+              realization: DRC/LVS-clean GDSII tapeout flows on SKY130, post-layout Spectre
+              characterization on 180 nm CMOS, formal and UVM testbenches, and bench-validated PCBs
+              and wireless prototypes.
             </p>
           </Reveal>
           <Reveal delay={140}>

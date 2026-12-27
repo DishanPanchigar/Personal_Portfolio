@@ -29,18 +29,17 @@ export function Hero() {
 
           <Reveal delay={140}>
             <p className="mt-6 max-w-2xl font-mono text-[0.78rem] leading-relaxed tracking-[0.14em] text-navy/75 uppercase">
-              Digital Hardware <span className="text-copper">|</span> VLSI{" "}
-              <span className="text-copper">|</span> ASIC Design{" "}
-              <span className="text-copper">|</span> Processor Architecture
+              Digital &amp; Mixed-Signal VLSI <span className="text-copper">|</span> Processor
+              Architecture <span className="text-copper">|</span> Embedded Hardware
             </p>
           </Reveal>
 
           <Reveal delay={200}>
             <p className="mt-7 max-w-2xl text-[1.02rem] leading-[1.75] text-muted-foreground">
-              Electronics and Computer Engineering student focused on digital hardware, VLSI, ASIC
-              design, processor architecture, RTL development, physical design, embedded systems,
-              and IoT — with hands-on experience spanning RTL implementation through open-source
-              ASIC flows and real-world embedded hardware.
+              Electronics and Computer Engineering undergraduate building hardware end to end —
+              from RISC-V and mixed-radix FFT RTL-to-GDSII flows, 16-bit mixed-signal ΔΣ
+              ADC/DAC macros, and 180 nm custom standard cells to KiCad PCBs and bare-metal
+              embedded systems.
             </p>
           </Reveal>
 
@@ -113,8 +112,8 @@ function ProfilePlate() {
 
       <div className="mt-3 grid grid-cols-2 gap-px bg-border">
         {[
-          ["Focus", "Digital / VLSI"],
-          ["Also", "Embedded / IoT"],
+          ["Focus", "VLSI / Mixed-Signal"],
+          ["Systems", "RTL / Embedded"],
         ].map(([k, v]) => (
           <div key={k} className="bg-card px-3 py-2.5">
             <p className="label-mono">{k}</p>

@@ -9,9 +9,9 @@ import { Skills } from "@/components/sections/Skills";
 import { EducationExperience } from "@/components/sections/EducationExperience";
 import { Contact } from "@/components/sections/Contact";
 
-const title = "Dishan Panchigar — Digital Hardware & VLSI Engineer";
+const title = "Dishan Panchigar — Digital & Mixed-Signal VLSI Engineer";
 const description =
-  "Portfolio of Dishan Panchigar: RISC-V processor design, RTL development, ASIC implementation with open-source EDA, physical design, embedded systems and IoT.";
+  "Portfolio of Dishan Panchigar: RISC-V & FFT RTL-to-GDSII ASICs, SKY130A mixed-signal Delta-Sigma ADC/DAC, 180 nm custom standard cells, KiCad PCBs, and embedded RF systems.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
