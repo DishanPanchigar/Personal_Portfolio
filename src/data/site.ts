@@ -5,90 +5,61 @@ export const LINKS = {
   location: "Chennai, India",
 };
 
-export type SkillGroup = {
-  title: string;
-  code: string;
-  summary: string;
-  items: string[];
+export type ToolItem = {
+  id: string;
+  name: string;
 };
 
-export const skillGroups: SkillGroup[] = [
+export type ToolCategory = {
+  title: string;
+  code: string;
+  items: ToolItem[];
+};
+
+export const toolCategories: ToolCategory[] = [
   {
-    title: "RTL, Verification & Formal",
-    code: "RTL / DV",
-    summary: "Cycle-accurate hardware modeling and sign-off verification.",
+    title: "VLSI (Open-Source)",
+    code: "01",
     items: [
-      "SystemVerilog & Verilog HDL",
-      "Cocotb & PyUVM Regressions",
-      "Verilator & Icarus Verilog",
-      "SymbiYosys Formal Verification",
-      "GTKWave Waveform Analysis",
-      "Directed & Constrained-Random TBs",
+      { id: "iverilog", name: "Icarus Verilog" },
+      { id: "gtkwave", name: "GTKWave" },
+      { id: "verilator", name: "Verilator" },
+      { id: "verible", name: "Verible" },
+      { id: "xschem", name: "Xschem" },
+      { id: "magic", name: "Magic" },
+      { id: "klayout", name: "KLayout" },
+      { id: "openroad", name: "OpenROAD" },
+      { id: "orfs", name: "OpenROAD-flow-scripts" },
+      { id: "opensta", name: "OpenSTA" },
+      { id: "openram", name: "OpenRAM" },
+      { id: "gdsfactory", name: "GDSFactory" },
+      { id: "ngspice", name: "ngspice" },
+      { id: "kicad", name: "KiCad" },
     ],
   },
   {
-    title: "ASIC Physical Design & Sign-Off",
-    code: "RTL-TO-GDSII",
-    summary: "Hierarchical synthesis, timing closure, and physical sign-off.",
+    title: "Industrial EDA Tools",
+    code: "02",
+    items: [{ id: "cadence", name: "Cadence EDA Toolset" }],
+  },
+  {
+    title: "Other Commercial Tools",
+    code: "03",
     items: [
-      "Yosys Logic Synthesis",
-      "OpenROAD / ORFS Flow",
-      "OpenSTA Multi-Corner Timing",
-      "Magic VLSI & KLayout",
-      "Netgen LVS & Full-Die DRC",
-      "OpenRAM Macro & Pad-Ring Integration",
+      { id: "kicad", name: "KiCad" },
+      { id: "quartus", name: "Quartus" },
+      { id: "keil", name: "Keil uVision" },
+      { id: "arduino", name: "Arduino IDE" },
     ],
   },
   {
-    title: "Processor & DSP Architecture",
-    code: "uARCH / DSP",
-    summary: "Pipelined compute cores and fixed-point signal-processing datapaths.",
+    title: "Other Productivity Tools",
+    code: "04",
     items: [
-      "RISC-V (RV64I) 5-Stage Pipelines",
-      "Forwarding & Hazard Resolution",
-      "Mixed-Radix FFT (R2 / R4 / R8)",
-      "Q1.17 Fixed-Point Datapaths",
-      "Sinc3 CIC & EFM2 Modulators",
-      "Gate-Level Bit-Slice ALUs",
-    ],
-  },
-  {
-    title: "Analog & Mixed-Signal IC",
-    code: "AMS / CUSTOM",
-    summary: "Transistor-level schematic, custom layout, and extracted SPICE.",
-    items: [
-      "Cadence Virtuoso & ADE L",
-      "Spectre APS & ngspice",
-      "Xschem Schematic Capture",
-      "Delta-Sigma (ΔΣ) ADC & DAC",
-      "Custom Std Cells (gpdk180, 11 µm)",
-      "PVT Corners & Monte Carlo Analysis",
-    ],
-  },
-  {
-    title: "Embedded Systems & RF Protocols",
-    code: "EMB / RF",
-    summary: "Bare-metal firmware, wireless protocols, and real-time control.",
-    items: [
-      "ESP32 & Arduino UNO R4 Wi-Fi",
-      "C / C++ Non-Blocking Firmware",
-      "Bit-Banged SPI Radio Drivers",
-      "FHSS Mesh, XTEA & CRC32",
-      "IMU Gesture & Servo Control",
-      "Wi-Fi / TCP Telemetry Links",
-    ],
-  },
-  {
-    title: "PCB, Hardware & Tooling",
-    code: "HW / EDA",
-    summary: "Board-level circuit design, simulation, and flow automation.",
-    items: [
-      "KiCad 2-Layer PCB & Gerbers",
-      "Proteus Analog Simulation",
-      "Op-Amp & Virtual-Ground Circuits",
-      "Python (Verification & Analysis)",
-      "GNU Make & Tcl Flow Scripting",
-      "Git & Linux EDA Toolchain",
+      { id: "word", name: "Word" },
+      { id: "excel", name: "Excel" },
+      { id: "presentations", name: "Presentations" },
+      { id: "davinci", name: "DaVinci Resolve" },
     ],
   },
 ];

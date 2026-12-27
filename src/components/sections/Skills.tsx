@@ -1,51 +1,55 @@
 import { Reveal, SectionLabel } from "@/components/Reveal";
-import { skillGroups } from "@/data/site";
+import { ToolIcon } from "@/components/ToolIcon";
+import { toolCategories } from "@/data/site";
 
 export function Skills() {
   return (
     <section id="skills" className="relative border-t border-border py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <Reveal>
-          <SectionLabel index="04" title="Technical Capabilities" />
+          <SectionLabel index="04" title="Toolset" />
         </Reveal>
 
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Reveal delay={60}>
             <h2 className="max-w-2xl font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.02] font-semibold text-navy">
-              Tools, flows &amp; engineering stack
+              Tools I work with:
             </h2>
           </Reveal>
           <Reveal delay={100}>
             <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-              Every discipline and EDA tool listed below is backed by verified silicon layouts,
-              post-layout simulations, or physical hardware builds in this portfolio.
+              Open-source and commercial EDA, hardware, embedded, and documentation tools used
+              across my projects.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-px border border-border bg-border md:grid-cols-2 xl:grid-cols-3">
-          {skillGroups.map((g, i) => (
-            <Reveal key={g.title} delay={(i % 3) * 70}>
-              <article className="group relative flex h-full flex-col bg-background p-7 transition-colors duration-300 hover:bg-card">
-                <div className="flex items-baseline justify-between border-b border-border pb-3">
-                  <h3 className="font-display text-lg font-semibold text-navy">{g.title}</h3>
-                  <span className="font-mono text-[0.62rem] tracking-[0.14em] text-copper">
-                    {g.code}
+        <div className="mt-14 space-y-12">
+          {toolCategories.map((cat) => (
+            <Reveal key={cat.title}>
+              <div>
+                <div className="flex items-center gap-3 border-b border-border pb-3">
+                  <span className="font-mono text-[0.7rem] tracking-[0.16em] text-copper">
+                    {cat.code}
                   </span>
+                  <span className="h-px w-6 bg-copper/60" />
+                  <h3 className="font-display text-xl font-semibold text-navy">{cat.title}</h3>
                 </div>
-                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{g.summary}</p>
-                <ul className="mt-5 flex flex-wrap gap-1.5">
-                  {g.items.map((it) => (
-                    <li
-                      key={it}
-                      className="border border-border bg-muted/35 px-2.5 py-1 font-mono text-[0.72rem] text-navy/85 transition-colors group-hover:border-copper/35"
+
+                <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7">
+                  {cat.items.map((tool) => (
+                    <div
+                      key={`${cat.code}-${tool.id}`}
+                      className="group flex flex-col items-center justify-center gap-3 border border-border bg-card px-3 py-5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-copper/60 hover:bg-background"
                     >
-                      {it}
-                    </li>
+                      <ToolIcon id={tool.id} />
+                      <span className="font-mono text-[0.74rem] leading-snug text-navy/90">
+                        {tool.name}
+                      </span>
+                    </div>
                   ))}
-                </ul>
-                <span className="absolute bottom-0 left-0 h-px w-0 bg-copper transition-all duration-500 group-hover:w-full" />
-              </article>
+                </div>
+              </div>
             </Reveal>
           ))}
         </div>
