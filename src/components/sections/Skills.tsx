@@ -39,7 +39,7 @@ export function Skills() {
                 <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-7">
                   {cat.items.map((tool) => (
                     <div
-                      key={`${cat.code}-${tool.id}`}
+                      key={`${cat.code}-${tool.name}`}
                       className="group flex flex-col items-center justify-center gap-3 border border-border bg-card px-3 py-5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-copper/60 hover:bg-background"
                     >
                       <ToolIcon id={tool.id} name={tool.name} />

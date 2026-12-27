@@ -1,11 +1,11 @@
 import { Timer } from "lucide-react";
 
-import logoArduino from "@/assets/tools/arduino.svg";
+import logoArduino from "@/assets/tools/arduino.png";
 import logoCadence from "@/assets/tools/cadence.svg";
 import logoDavinci from "@/assets/tools/davinci.svg";
 import logoExcel from "@/assets/tools/excel.svg";
 import logoGdsfactory from "@/assets/tools/gdsfactory.png";
-import logoGtkwave from "@/assets/tools/gtkwave.svg";
+import logoGtkwave from "@/assets/tools/gtkwave.png";
 import logoIverilog from "@/assets/tools/iverilog.svg";
 import logoKeil from "@/assets/tools/keil.svg";
 import logoKicad from "@/assets/tools/kicad.svg";

@@ -40,13 +40,16 @@ export const toolCategories: ToolCategory[] = [
   {
     title: "Industrial EDA Tools",
     code: "02",
-    items: [{ id: "cadence", name: "Cadence EDA Toolset" }],
+    items: [
+      { id: "cadence", name: "Cadence Virtuoso" },
+      { id: "cadence", name: "Cadence ADE L" },
+      { id: "cadence", name: "Cadence Spectre APS" },
+    ],
   },
   {
     title: "Other Commercial Tools",
     code: "03",
     items: [
-      { id: "kicad", name: "KiCad" },
       { id: "quartus", name: "Quartus" },
       { id: "keil", name: "Keil uVision" },
       { id: "arduino", name: "Arduino IDE" },
